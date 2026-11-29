@@ -1,5 +1,363 @@
 export const events = [
   {
+    "slug": "godzilla-returns-2026",
+    "title": "Godzilla returns with four kaiju themes and a squad buddy",
+    "category": "event",
+    "thumbIcon": "🦖",
+    "thumbColor": "#152332",
+    "tags": [
+      "Collaboration",
+      "Godzilla",
+      "Events"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": true,
+    "excerpt": "The returning collection brings Godzilla, Burning Godzilla, King Ghidorah and Mechagodzilla back into the wardrobe.",
+    "date": "Nov 20, 2026 – Jan 12, 2027",
+    "status": "ongoing",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The collaboration runs across the year boundary, from November 20 to January 12. The announcement highlights two takes on Godzilla alongside King Ghidorah and Mechagodzilla. Open the collection preview and look for the kaiju by name if you are hunting a particular returning design."
+      },
+      {
+        "type": "paragraph",
+        "text": "There is also a Godzilla buddy. If the small companion following a player in the trailer caught your eye, look at the buddy entry before choosing an outfit. They are separate items in the collaboration."
+      },
+      {
+        "type": "source",
+        "text": "PUBG MOBILE’s Godzilla launch trailer",
+        "url": "https://www.youtube.com/watch?v=yYZRaMTMTRg"
+      },
+      {
+        "type": "source",
+        "text": "PUBG MOBILE’s item list and dates",
+        "url": "https://x.com/PUBGMOBILE/status/2123567005366464754"
+      }
+    ]
+  },
+  {
+    "slug": "pownin-ninja-penguin-arctic-chronicles",
+    "title": "PowNin returns: try the ninja penguin’s Umbrella Blade",
+    "category": "event",
+    "thumbIcon": "🐧",
+    "thumbColor": "#152332",
+    "tags": [
+      "PowNin",
+      "Arctic Chronicles",
+      "Events"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "The November 19 return gives the penguin something to do in a squad fight and something to share between fights.",
+    "date": "Returned Nov 19, 2026",
+    "status": "ongoing",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Look for PowNin in Arctic Chronicles. His returning kit includes an Umbrella Blade that can block incoming fire. Try it with a teammate watching from the side so you can see which direction the umbrella covers before relying on it in a match."
+      },
+      {
+        "type": "paragraph",
+        "text": "Between encounters, PowNin can share canned sardines with teammates and players can give him a hug. The official return trailer identifies him by the umbrella and ninja outfit. The other animal you may see in this update, the Fanged Wolf Spirit, has its own scouting and rescue commands."
+      },
+      {
+        "type": "source",
+        "text": "Watch the official PowNin return announcement",
+        "url": "https://www.youtube.com/watch?v=ioyCLLEGx08"
+      },
+      {
+        "type": "source",
+        "text": "Read the publisher’s Arctic Chronicles ability notes",
+        "url": "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/pubg-mobile-brings-mythical-creatures-and-frozen-adventures-to-version-4-dot-7-3477708"
+      }
+    ]
+  },
+  {
+    "slug": "bentley-speed-drift-2026",
+    "title": "Bentley Speed Drift: which finish goes with which car?",
+    "category": "event",
+    "thumbIcon": "🏎️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Speed Drift",
+      "Bentley",
+      "Vehicle Finishes",
+      "Collaboration"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": true,
+    "excerpt": "A convertible, a sedan and an SUV headline the November rotation. Each has its own finishes.",
+    "date": "Nov 20, 2026 – Jan 12, 2027",
+    "status": "ongoing",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Start with the body style. The Continental GTC Mulliner is the convertible, with Verdant, Silver Flash and Ice Wave finishes. The Flying Spur Mulliner sedan comes in Kingfisher and Golden Glimmer. For the taller Bentayga Azure SUV, the choices are Snow Quartz and Prismatic."
+      },
+      {
+        "type": "paragraph",
+        "text": "Bentley’s collection also includes a parachute, driver clothing, wheel designs and brake calliper colours. Inspect the exact vehicle and finish in the redemption screen before committing to a draw. The published collaboration window ends January 12, 2027."
+      },
+      {
+        "type": "source",
+        "text": "Level Infinite’s Bentley lineup and availability",
+        "url": "https://press.levelinfinite.com/en-ZA/PUBG-MOBILE-ANNOUNCES-NEW-COLLABORATION-WITH-LUXURY-AUTOMOTIVE-BRAND-B"
+      },
+      {
+        "type": "source",
+        "text": "Speed Drift event coverage",
+        "url": "https://www.fpshub.com/1128759/pubg-mobile-x-bentley-partnership-is-bringing-a-new-speed-drift-event-lucky-spin-and-more/"
+      }
+    ]
+  },
+  {
+    "slug": "greatwolf-fenrir-gilt-2026",
+    "title": "Greatwolf Fenrir Gilt spin pairs the wolf set with an S12K finish",
+    "category": "event",
+    "thumbIcon": "🐺",
+    "thumbColor": "#152332",
+    "tags": [
+      "Gilt",
+      "Greatwolf Fenrir",
+      "Lucky Spin"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": true,
+    "excerpt": "The first of the winter Gilt releases combines a wolf-themed glider with an upgradable shotgun finish.",
+    "date": "Nov 25 – Dec 31, 2026",
+    "status": "ongoing",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Greatwolf Fenrir opened November 25. The glider features two wolves, and the weapon in this collection is the S12K. Players who collect shotgun finishes have a different reason to open this draw than players chasing the outfit."
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the item previews separately. The visual effects shown at the highest weapon upgrade level describe what the finish can become. Check the level preview and material requirements alongside the initial draw rewards. The advertised event window runs through December 31."
+      },
+      {
+        "type": "source",
+        "text": "Official Greatwolf Fenrir event dates",
+        "url": "https://www.youtube.com/watch?v=_uq5eqn_SNE"
+      },
+      {
+        "type": "source",
+        "text": "Version 4.7 item preview",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      }
+    ]
+  },
+  {
+    "slug": "cryoveil-witch-gilt-groza-preview",
+    "title": "Cryoveil Witch puts the Groza in December’s Gilt lineup",
+    "category": "event",
+    "thumbIcon": "❄️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Gilt",
+      "Cryoveil Witch",
+      "Groza"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "December 25 is the preview date for the ice-themed set and its upgradable Groza finish.",
+    "date": "Scheduled Dec 25, 2026",
+    "status": "upcoming",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The winter item calendar places Cryoveil Witch one month after Greatwolf Fenrir. In the preview, frost effects identify the witch collection and the accompanying weapon is the Groza. The S12K belongs to Fenrir’s November collection."
+      },
+      {
+        "type": "paragraph",
+        "text": "That leaves a short scheduled overlap with Fenrir at the end of December. If you collect both weapon families, compare their in-game upgrade previews during that window before choosing which one to pursue."
+      },
+      {
+        "type": "source",
+        "text": "Watch both Gilt sets in the official item preview",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      },
+      {
+        "type": "source",
+        "text": "Fenrir’s published closing date",
+        "url": "https://www.youtube.com/watch?v=_uq5eqn_SNE"
+      }
+    ]
+  },
+  {
+    "slug": "bonus-pass-pdp-spin-december-2026",
+    "title": "December Bonus Pass and PDP Lucky Spin share a launch date",
+    "category": "event",
+    "thumbIcon": "🎫",
+    "thumbColor": "#152332",
+    "tags": [
+      "Bonus Pass",
+      "Rewards",
+      "PDP",
+      "Lucky Spin"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "Two December 18 entries appear in the 4.7 item calendar. The preview shows different outfits for each.",
+    "date": "Scheduled Dec 18, 2026",
+    "status": "upcoming",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Look for the red uniform outfits under Bonus Pass in the Version 4.7 preview. The PDP Lucky Spin is a separate event that starts on the same date. Its art includes a cowboy look and a Christmas-tree costume. If you saved a screenshot of one outfit, those details help you find its event."
+      },
+      {
+        "type": "paragraph",
+        "text": "The October A21-era Bonus Pass featured gothic cosmetics and a vehicle skin. Its offer belonged to that rotation. For December, check the reward levels, price and unlock conditions on the new pass screen when it opens."
+      },
+      {
+        "type": "source",
+        "text": "Official December item preview",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      },
+      {
+        "type": "source",
+        "text": "October Bonus Pass retrospective (Indonesian)",
+        "url": "https://skylarkshopdiamond.id/id/blog/event-bonus-pass-a21-pubg-mobile-buka-akses-mulai-450-uc"
+      }
+    ]
+  },
+  {
+    "slug": "miravix-x-suit-december-2026",
+    "title": "Miravix X-Suit previews an advanced golden form and M249",
+    "category": "event",
+    "thumbIcon": "🦊",
+    "thumbColor": "#152332",
+    "tags": [
+      "X-Suit",
+      "Miravix",
+      "Rewards"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "The fox-eared suit leads the December schedule, with three forms shown in the reveal.",
+    "date": "Scheduled Dec 1, 2026",
+    "status": "upcoming",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Miravix is dated December 1 on the global item calendar. The reveal progresses to a golden, multi-tailed form, with an advanced upgradable M249 shown alongside the suit."
+      },
+      {
+        "type": "paragraph",
+        "text": "If the golden look is the reason you want Miravix, inspect its upgrade stages first. Use the base-form preview to see the initial appearance and the advanced preview to identify which effects require additional progression. The M249 has its own finish to inspect."
+      },
+      {
+        "type": "source",
+        "text": "PUBG MOBILE’s Miravix reveal and calendar",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      }
+    ]
+  },
+  {
+    "slug": "pmgc-lucky-spin-december-2026",
+    "title": "PMGC Lucky Spin arrives before the Istanbul finals",
+    "category": "event",
+    "thumbIcon": "🏍️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Esports",
+      "PMGC",
+      "Lucky Spin",
+      "Prize Path"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "The December 4 calendar entry shows a motorbike and outfits. A separate Prize Path appears in the same preview.",
+    "date": "Scheduled Dec 4, 2026",
+    "status": "upcoming",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The championship has two things to follow in the lobby. The PMGC Prize Path preview features an orange winged outfit. The December 4 Lucky Spin panel shows a motorcycle, two outfits and a crate. Match your target to the correct panel before committing event currency."
+      },
+      {
+        "type": "paragraph",
+        "text": "December 4 is the cosmetic event date. The competition resumes with Last Chance on December 5–6, while the Grand Finals are scheduled for December 11–13 in Istanbul."
+      },
+      {
+        "type": "source",
+        "text": "Official PMGC item preview",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      },
+      {
+        "type": "source",
+        "text": "Publisher’s tournament schedule",
+        "url": "https://press.levelinfinite.com/en-GB/FINAL-PREPARATIONS-UNDERWAY-AS-2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-GE"
+      }
+    ]
+  },
+  {
+    "slug": "cyber-week-pubg-mobile-2026",
+    "title": "Cyber Week runs into December alongside the winter draws",
+    "category": "event",
+    "thumbIcon": "🛍️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Cyber Week",
+      "Events",
+      "Rewards"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "The sale calendar gives players until December 13 to compare limited offers with the December releases.",
+    "date": "Nov 16 – Dec 13, 2026",
+    "status": "ongoing",
+    "location": "PUBG MOBILE Global",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "Cyber Week opened November 16. Its window overlaps Bentley and Fenrir, then continues through the December 1 Miravix and December 4 PMGC Lucky Spin launches. If you are deciding between an offer and a particular cosmetic, you have time to inspect the December items first."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Cyber VIP Card includes vouchers, free draws and daily discounts. The Famous Firearms offer has a different perk: additional rerolls. Check which one applies to the item you want. Missions can also earn points for the redemption shop, so check your point balance before choosing an offer."
+      },
+      {
+        "type": "source",
+        "text": "Version 4.7 publisher announcement",
+        "url": "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/pubg-mobile-brings-mythical-creatures-and-frozen-adventures-to-version-4-dot-7-3477708"
+      },
+      {
+        "type": "source",
+        "text": "December item calendar",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      }
+    ]
+  },
+  {
     slug: "pubg-mobile-macau-invitational-2026",
     title: "PUBG Mobile Macau Invitational 2026",
     category: "event",
@@ -60,7 +418,7 @@ export const events = [
     publishedAt: "2026-06-20",
     readTime: 6,
     featured: true,
-    status: "upcoming",
+    status: "past",
     date: "August 6–16, 2026",
     location: "Paris Expo Porte de Versailles, Paris, France",
     prizePool: "$3,000,000",
@@ -108,7 +466,7 @@ export const events = [
     publishedAt: "2026-06-25",
     readTime: 5,
     featured: false,
-    status: "upcoming",
+    status: "past",
     date: "October 2026",
     location: "Pakistan",
     prizePool: "$500,000",
@@ -205,7 +563,7 @@ export const events = [
     publishedAt: "2026-07-09",
     readTime: 7,
     featured: true,
-    status: "ongoing",
+    status: "past",
     date: "Jul 9 – Sep 7, 2026",
     location: "All Servers",
     prizePool: null,
@@ -267,7 +625,7 @@ export const events = [
     publishedAt: "2026-07-10",
     readTime: 5,
     featured: true,
-    status: "ongoing",
+    status: "past",
     date: "Jul 10–12, 2026 (Qualifiers) · Nov 3–8, 2026 (Main Event)",
     location: "Online Regional Qualifiers → Riyadh, Saudi Arabia",
     prizePool: "$1,320,000 (Main Event)",
@@ -319,7 +677,7 @@ export const events = [
     publishedAt: "2026-07-12",
     readTime: 5,
     featured: false,
-    status: "upcoming",
+    status: "past",
     date: "Aug–Oct 2026 (dates vary by region)",
     location: "Multiple Countries",
     prizePool: null,

@@ -23,6 +23,8 @@ function ContentBlock({ block }) {
         : <h3>{block.text}</h3>
     case 'paragraph':
       return <p>{block.text}</p>
+    case 'source':
+      return <p><a href={block.url}>{block.text}</a></p>
     case 'list':
       return <ul>{block.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
     case 'tip':

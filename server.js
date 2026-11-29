@@ -510,7 +510,7 @@ app.get('/api/content', async (req, res) => {
 
     const [items, total] = await Promise.all([
       db.collection('content')
-        .find(filter)
+        .find(filter, req.query.view === 'summary' ? { projection: { content: 0 } } : {})
         .sort({ publishedAt: -1 })
         .skip((Math.max(+page, 1) - 1) * limit)
         .limit(limit)

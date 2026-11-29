@@ -61,7 +61,6 @@ function ArticleGroup({ icon: Icon, label, color, allArticles, categoryLink, vie
   const displayed = useMemo(() => pick8(allArticles), [allArticles])
   // Mobile: show 2 cards initially
   const mobileCols = 2
-  const mobileVisible = mobileShowAll ? displayed : displayed.slice(0, mobileCols)
 
   return (
     <div className="gaming-card overflow-hidden">
@@ -92,19 +91,10 @@ function ArticleGroup({ icon: Icon, label, color, allArticles, categoryLink, vie
 
       {expanded && (
         <div className="p-4 md:p-5">
-          {/* Desktop grid (sm+): up to 4 cols, show all 8 */}
-          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {displayed.map((a, i) => (
-              <div key={a.slug} className="card-reveal" style={{ animationDelay: `${i * 0.05}s` }}>
-                <ArticleCard article={a} highlight={!!a.featured} />
-              </div>
-            ))}
-          </div>
-
-          {/* Mobile: 1 column, initially 2, "See more" expands */}
-          <div className="sm:hidden grid grid-cols-1 gap-4">
-            {mobileVisible.map((a, i) => (
-              <div key={a.slug} className="card-reveal" style={{ animationDelay: `${i * 0.05}s` }}>
+              <div key={a.slug} className={`card-reveal ${!mobileShowAll && i >= mobileCols ? 'hidden sm:block' : ''}`}
+                style={{ animationDelay: `${i * 0.05}s` }}>
                 <ArticleCard article={a} highlight={!!a.featured} />
               </div>
             ))}
@@ -149,11 +139,11 @@ export default function Home() {
   const { items: articles }      = useContentList({ category: 'pubg',  limit: 100 })
   const { items: phoneArticles } = useContentList({ category: 'phone', limit: 100 })
   const { items: laptopArticles } = useContentList({ category: 'laptop', limit: 100 })
-  const { items: events }        = useContentList({ category: 'event', limit: 20 })
+  const { items: events }        = useContentList({ category: 'event', limit: 4 })
 
   return (
     <div>
-      <HeroSection />
+      <HeroSection latestSlug={articles[0]?.slug} />
 
       <div className="max-w-screen-xl mx-auto px-4 py-12 md:py-16 space-y-12 md:space-y-16">
 

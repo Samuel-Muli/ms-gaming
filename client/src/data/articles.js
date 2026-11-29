@@ -1,5 +1,130 @@
 export const articles = [
   {
+    slug: "metro-royale-seal-city-first-extraction",
+    title: "Metro Royale’s Seal City: plan your first PvE extraction",
+    category: "pubg",
+    thumbIcon: "🏚️",
+    thumbColor: "#182428",
+    tags: ["Metro Royale", "Strategy", "Guide", "Update 4.7"],
+    author: "【M。S】",
+    publishedAt: "2026-11-29",
+    readTime: 1,
+    featured: false,
+    excerpt: "The new 1.8 km-square map has two kinds of marked zones. Picking the right one changes what you bring home.",
+    content: [
+      { type: "paragraph", text: "For a first run in Seal City, pick a gallery objective before entering. Eliminating a particular infected enemy, extracting an item and finding a story fragment each give a squad a different reason to stay in the abandoned town. Agreeing on one goal makes it easier to call the extraction." },
+      { type: "heading", level: 2, text: "Read the zone before committing" },
+      { type: "paragraph", text: "A High-Loot Zone boosts the supplies at a base. A High-Threat Zone strengthens the enemies and improves the rewards for facing them. Bring a Scream Grenade if your team needs to pull enemies away from someone searching a container. A Stealth Syringe offers a short opportunity to slip past detection." },
+      { type: "paragraph", text: "Enemy behaviour changes between day and night. Before taking on a boss such as Reaper Scorpion, mark an exit and tell the squad what you already have in your packs. A successful run can end with the story fragment you came for." },
+      { type: "source", text: "Metro Royale map and gallery notes for version 4.7", url: "https://event.bittopup.com/news/v4-7-update-announcement-535d6858" },
+    ],
+  },
+  {
+    "slug": "royale-pass-a20-a21-a22-catch-up",
+    "title": "Royale Pass catch-up: from A20 and Bone Protocol to A22",
+    "category": "pubg",
+    "thumbIcon": "🎟️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Royale Pass",
+      "Rewards",
+      "Guide"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": true,
+    "excerpt": "Returning after the Naruto summer? Follow the pass sequence and find the A22 offer that applies to your account.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "A20 was the July pass promoted alongside the Naruto collaboration. A21 followed in the Midnight Hunters update. Its Bone Protocol theme brought a colour-customisable outfit and an upgradable weapon. If a clip mentions either pass, check the season number before searching the current rewards track."
+      },
+      {
+        "type": "paragraph",
+        "text": "A22 opened November 13. Its preview shows the Infernal Hero, Opulent Valkyrie and Catwalk Kitty sets on a new-user promotion. The existing-user card instead shows a purchase-streak choice of materials. Open the offer on your own RP screen to see your eligibility and the level attached to the reward you want."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you came back for the December Bonus Pass, use its own event page. Its December 18 date falls during the A22 season, several weeks after the Royale Pass opened."
+      },
+      {
+        "type": "source",
+        "text": "Official A20 preview",
+        "url": "https://www.youtube.com/watch?v=CIX7h6BolV8"
+      },
+      {
+        "type": "source",
+        "text": "Official A21 pass archive",
+        "url": "https://www.pubgmobile.com/en/event/royalepassA21/"
+      },
+      {
+        "type": "source",
+        "text": "Official A22 and Bonus Pass preview",
+        "url": "https://www.youtube.com/watch?v=CUA18BGvWbk"
+      }
+    ]
+  },
+  {
+    "slug": "erangel-subzero-arctic-chronicles-squad-guide",
+    "title": "Erangel Subzero: how to read the satellite crashes",
+    "category": "pubg",
+    "thumbIcon": "🛰️",
+    "thumbColor": "#152332",
+    "tags": [
+      "Update 4.7",
+      "Arctic Chronicles",
+      "Strategy",
+      "Erangel"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": false,
+    "excerpt": "The December 3 map change creates local Blue Zones and can close off familiar entrances during a blizzard.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The announced Subzero mode brings five satellite crashes per match. Each creates a small Blue Zone, so a position that looks safe inside the main circle can still become uncomfortable. Watch the crash before sending the whole squad to investigate."
+      },
+      {
+        "type": "paragraph",
+        "text": "A Thermal Protection Suit absorbs Blue Zone damage until its durability runs out. During a blizzard, check your exit as soon as you enter a building: doors and windows can freeze shut and require breaking. At Stalber or Shelter, call out an exit your teammates can recognise before visibility drops."
+      },
+      {
+        "type": "paragraph",
+        "text": "If a snow pile blocks a vehicle route, it can be cleared by driving through it. On foot, the same terrain can be reinforced into cover. Mark which piles your squad intends to use before the driver clears the approach."
+      },
+      {
+        "type": "source",
+        "text": "Publisher’s Subzero map and equipment preview",
+        "url": "https://www.mynewsdesk.com/uk/swipe-right/pressreleases/pubg-mobile-brings-mythical-creatures-and-frozen-adventures-to-version-4-dot-7-3477708"
+      }
+    ]
+  },
+  {
+    slug: "pmgc-2026-istanbul-group-stage-viewing-guide",
+    title: "PMGC 2026 in Istanbul: Two Cutoffs to Watch in the Group Stage",
+    category: "pubg",
+    thumbColor: "#24203a",
+    thumbIcon: "🏆",
+    tags: ["PUBG Mobile", "PMGC", "Esports"],
+    author: "【M。S】",
+    publishedAt: "2026-11-29",
+    readTime: 1,
+    featured: true,
+    excerpt: "Third and eleventh are the places to watch. Here’s how to read the group standings and follow your squad through to the December finals.",
+    content: [
+      { type: "paragraph", text: "Pull up the standings between matches in Istanbul and look for two lines. Third place buys a ticket straight to the Grand Finals. Eleventh keeps a squad alive for Last Chance. A single place at either cutoff can change a team’s entire December schedule." },
+      { type: "heading", level: 2, text: "Read each group separately" },
+      { type: "paragraph", text: "Green and Red each play 12 matches over two days. Track the gap to third and eleventh within your team’s own group. At the end of play, teams in fourth through eleventh move into a shared Last Chance field of 16, where only three can advance." },
+      { type: "tip", text: "Keep watching if teams finish level on points at a qualification cutoff. The tournament uses a best-of-three, four-on-four Warehouse Team Deathmatch to settle those ties." },
+      { type: "heading", level: 2, text: "When to tune in" },
+      { type: "list", items: ["Group Stage runs November 29–30 and December 2–3.", "Last Chance runs December 5–6.", "The Grand Finals run December 11–13. Host invite ULF Esports joins the 15 qualifiers."] },
+      { type: "source", text: "Official PMGC schedule and qualification rules from Level Infinite", url: "https://press.levelinfinite.com/en-GB/FINAL-PREPARATIONS-UNDERWAY-AS-2026-PUBG-MOBILE-GLOBAL-CHAMPIONSHIP-GE" },
+    ],
+  },
+  {
     slug: "pubg-mobile-4-5-naruto-ninjas-assemble",
     title: "PUBG Mobile 4.5: NARUTO Ninjas Assemble Brings the Hidden Leaf Village to Erangel",
     category: "pubg",

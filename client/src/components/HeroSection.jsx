@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { useContentList } from '../lib/content'
 import { Crosshair, ChevronRight, Users, BookOpen, Gamepad2 } from 'lucide-react'
 
 const FALLBACK_SLUG = 'pubg-mobile-naruto-gilt-set-x-suit-prize-path-guide'
@@ -10,10 +9,7 @@ const STATS = [
   { icon: Users,     label: 'Community',    value: 'OPEN', color: 'var(--green)' },
 ]
 
-export default function HeroSection() {
-  const { items } = useContentList({ category: 'pubg', limit: 1 })
-  const latestSlug = items[0]?.slug || FALLBACK_SLUG
-
+export default function HeroSection({ latestSlug = FALLBACK_SLUG }) {
   return (
     <section
       className="relative overflow-hidden scanlines hero-panel"

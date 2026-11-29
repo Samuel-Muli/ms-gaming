@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 
 export async function fetchContent({ category, featured, limit, page } = {}) {
-  const params = new URLSearchParams()
+  const params = new URLSearchParams({ view: 'summary' })
   if (category) params.set('category', category)
   if (featured !== undefined) params.set('featured', String(featured))
   if (limit) params.set('limit', String(limit))

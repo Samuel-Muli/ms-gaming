@@ -1,5 +1,68 @@
 export const phoneArticles = [
   {
+    "slug": "redmagic-12-pro-global-pubg-buying-guide",
+    "title": "REDMAGIC 12 Pro arrives: what its 185 Hz screen means for PUBG",
+    "category": "phone",
+    "thumbIcon": "📱",
+    "thumbColor": "#152332",
+    "tags": [
+      "REDMAGIC 12 Pro",
+      "Android",
+      "Flagship",
+      "Buying Guide"
+    ],
+    "author": "【M。S】",
+    "publishedAt": "2026-11-29",
+    "readTime": 1,
+    "featured": true,
+    "excerpt": "A 6.85-inch AMOLED, active cooling and three storage options put different questions in front of a competitive player.",
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The global REDMAGIC 12 Pro pairs a Snapdragon 8 Elite Extreme Gen 6 with a 2688 × 1216 AMOLED panel. The screen can refresh up to 185 times a second. For a PUBG player, the first thing to check on a demo unit is the frame-rate menu at your preferred graphics preset. A panel specification alone cannot tell you how many frames the game will render."
+      },
+      {
+        "type": "paragraph",
+        "text": "For long sessions, the interesting hardware is behind the screen. AquaCore 3.0 combines dual-loop liquid cooling, a vapor chamber and an internal fan. If you play four-finger claw or use gyro, try your normal grip first. At 223 grams, the phone’s weight may matter more in the final circle than an extra display mode."
+      },
+      {
+        "type": "paragraph",
+        "text": "The Nightfreeze model starts at 12 GB RAM and 256 GB storage. Both finishes offer 16 GB with 512 GB or 1 TB. For someone saving scrim recordings, compare the space one evening of footage takes on your current phone before paying for the larger model."
+      },
+      {
+        "type": "source",
+        "text": "REDMAGIC global specifications",
+        "url": "https://global.redmagic.gg/pages/redmagic-12-pro-specs"
+      },
+      {
+        "type": "source",
+        "text": "REDMAGIC’s comparison with the 11 series",
+        "url": "https://global.redmagic.gg/blogs/product-information/redmagic-12-pro-comparison"
+      }
+    ]
+  },
+  {
+    slug: "pubg-mobile-flash-android-download-squad-guide",
+    title: "PUBG MOBILE FLASH: What the Smaller Android Download Gets You",
+    category: "phone",
+    thumbColor: "#122b2b",
+    thumbIcon: "📱",
+    tags: ["PUBG Mobile", "Guide", "Update", "Android"],
+    author: "【M。S】",
+    publishedAt: "2026-11-29",
+    readTime: 1,
+    featured: false,
+    excerpt: "Erangel comes in the initial download, and friends on the main app can still join your squad. Here’s what to check before game night.",
+    content: [
+      { type: "paragraph", text: "If your squad mostly queues for Classic on Erangel, FLASH gives you a shorter route from installation to the lobby. The Android launch download is 0.96 GB and includes that map. Other resources can be downloaded later, so leave room for the maps your group actually plays." },
+      { type: "heading", level: 2, text: "Bring your account and your squad" },
+      { type: "paragraph", text: "FLASH and the main PUBG MOBILE app support account continuity and cross-play. Sign in with your existing account and check your friends list before the session. If three teammates keep the main app, the fourth can still join them from FLASH." },
+      { type: "heading", level: 2, text: "Plan around the second match" },
+      { type: "paragraph", text: "Ask whoever picks the maps what comes after Erangel. Open the resource display while you’re on Wi-Fi and download that map ahead of time. If your squad sticks to Erangel, you can leave the extras for another day. The 0.96 GB figure describes the initial Android download. Your installed size will grow as you add content." },
+      { type: "source", text: "Level Infinite’s PUBG MOBILE FLASH launch details", url: "https://press.levelinfinite.com/en/PUBG-MOBILE-FLASH-LAUNCHES-WORLDWIDE-BRINGING-THE-ORIGINAL-PUBG-MOBILE" },
+    ],
+  },
+  {
     slug: "rog-phone-9-review",
     title: "ASUS ROG Phone 9 Review: The Ultimate PUBG Mobile Beast",
     category: "phone",
