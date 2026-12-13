@@ -1,0 +1,4 @@
+import {useState,useEffect} from 'react'
+const KEY='msg-bookmarks-v1'
+function read(){try{const stored=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(stored)?stored.filter(item=>item&&typeof item.slug==='string'&&typeof item.title==='string'):[]}catch{return []}}
+export function useBookmarks(){const [items,setItems]=useState(read);useEffect(()=>{const sync=()=>setItems(read());window.addEventListener('storage',sync);window.addEventListener('msg-bookmarks',sync);return()=>{window.removeEventListener('storage',sync);window.removeEventListener('msg-bookmarks',sync)}},[]);function toggle(item){const old=read();const next=old.some(a=>a.slug===item.slug)?old.filter(a=>a.slug!==item.slug):[{...item,content:undefined},...old];try{localStorage.setItem(KEY,JSON.stringify(next));window.dispatchEvent(new Event('msg-bookmarks'))}catch{throw new Error('Bookmarks could not be saved on this device.')}}return {items,toggle}}

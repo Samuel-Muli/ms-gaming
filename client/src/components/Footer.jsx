@@ -23,16 +23,16 @@ const SOCIALS = [
 
 const NAV_COLS = {
   'PUBG Hub': [
-    { label: 'Latest Articles',  to: '/articles/pubg-mobile-4-4-heros-crown' },
+    { label: 'Latest Articles',  to: '/pubg-articles' },
     { label: 'Upcoming Events',  to: '/upcoming-games' },
     { label: 'Strategy Guides',  to: '/community?cat=pubg-strategy' },
-    { label: 'Weapon Loadouts',  to: '/articles/pubg-mobile-4-4-weapon-meta' },
+    { label: 'Weapon Loadouts',  to: '/pubg-articles?filter=weapons' },
   ],
   'Hardware': [
     { label: 'Gaming Phones',    to: '/gaming-phones' },
-    { label: 'Gaming Laptops',   to: '/laptops-consoles#laptops' },
-    { label: 'Consoles',         to: '/laptops-consoles#consoles' },
-    { label: 'PC Builds',        to: '/laptops-consoles#pc-builds' },
+    { label: 'Gaming Laptops',   to: '/laptops-consoles?filter=laptops' },
+    { label: 'Consoles',         to: '/laptops-consoles?filter=consoles' },
+    { label: 'PC Builds',        to: '/laptops-consoles?filter=pc-builds' },
   ],
   'Community': [
     { label: 'Discussions',      to: '/community' },
@@ -63,7 +63,7 @@ function FooterNavSection({ title, links }) {
         <ul style={{ paddingBottom: 12, paddingLeft: 12 }}>
           {links.map(l => (
             <li key={l.label} style={{ marginBottom: 6 }}>
-              <Link to={l.to} style={{ fontFamily: 'Rajdhani', fontSize: '14px', color: 'var(--muted)', textDecoration: 'none' }}
+              <Link to={l.to} style={{ fontFamily: 'system-ui, sans-serif', fontSize: '14px', color: 'var(--muted)', textDecoration: 'none' }}
                 onMouseEnter={e => (e.currentTarget.style.color = 'var(--orange)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}>
                 {l.label}
@@ -94,7 +94,7 @@ export default function Footer() {
             <div className="gaming-card p-4 mb-5" style={{ borderLeft: '2px solid var(--orange)', background: 'var(--s2)' }}>
               <p className="font-barlow font-700 uppercase tracking-wider mb-1" style={{ fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.15em' }}>▸ Founder</p>
               <p className="font-orbitron font-700" style={{ fontSize: '16px', color: 'var(--gold)' }}>【M。S】</p>
-              <p className="text-sm leading-relaxed mt-2" style={{ fontFamily: 'Rajdhani', color: 'var(--muted)' }}>
+              <p className="text-sm leading-relaxed mt-2" style={{ fontFamily: 'system-ui, sans-serif', color: 'var(--muted)' }}>
                 Active PUBG Battlegrounds player &amp; founder of M S Gaming.
               </p>
             </div>
@@ -104,7 +104,7 @@ export default function Footer() {
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}
                   className="w-9 h-9 flex items-center justify-center transition-all"
                   style={{ background: 'var(--s2)', border: '1px solid var(--border)', color: 'var(--muted)' }}
-                  onMouseEnter={e => { e.currentTarget.style.color = color; e.currentTarget.style.borderColor = color; e.currentTarget.style.boxShadow = `0 0 10px ${color}44` }}
+                  onMouseEnter={e => { e.currentTarget.style.color = color; e.currentTarget.style.borderColor = color; e.currentTarget.style.boxShadow = `0 0 10px color-mix(in srgb, ${color} 27%, transparent)` }}
                   onMouseLeave={e => { e.currentTarget.style.color = 'var(--muted)'; e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.boxShadow = 'none' }}>
                   <Icon />
                 </a>
@@ -125,7 +125,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {links.map(l => (
                   <li key={l.label}>
-                    <Link to={l.to} className="text-sm transition-colors" style={{ fontFamily: 'Rajdhani', color: 'var(--muted)' }}
+                    <Link to={l.to} className="text-sm transition-colors" style={{ fontFamily: 'system-ui, sans-serif', color: 'var(--muted)' }}
                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--orange)')}
                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}>
                       {l.label}
@@ -178,10 +178,10 @@ export default function Footer() {
         {/* ── Bottom bar — both desktop + mobile ── */}
         <div className="mt-6 md:mt-10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2"
           style={{ borderTop: '1px solid var(--border)' }}>
-          <p className="text-xs sm:text-sm text-center sm:text-left" style={{ fontFamily: 'Rajdhani', color: 'var(--muted)' }}>
+          <p className="text-xs sm:text-sm text-center sm:text-left" style={{ fontFamily: 'system-ui, sans-serif', color: 'var(--muted)' }}>
             © {new Date().getFullYear()} M S Gaming — <span style={{ color: 'var(--gold)' }}>【M。S】</span>
           </p>
-          <div className="flex items-center gap-3 text-xs sm:text-sm" style={{ fontFamily: 'Rajdhani', color: 'var(--muted)' }}>
+          <div className="flex items-center gap-3 text-xs sm:text-sm" style={{ fontFamily: 'system-ui, sans-serif', color: 'var(--muted)' }}>
             <a href="https://www.pubgmobile.com/en-US" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-1"
               style={{ color: 'var(--muted)' }}

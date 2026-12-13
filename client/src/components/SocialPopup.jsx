@@ -104,7 +104,7 @@ export default function SocialPopup() {
             </span>
           </h2>
           {!isMobile && (
-            <p style={{ fontFamily: 'Rajdhani', fontSize: '13px', color: 'var(--muted)', margin: '5px 0 0' }}>
+            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: '13px', color: 'var(--muted)', margin: '5px 0 0' }}>
               PUBG tips, gaming news, and community updates across all platforms.
             </p>
           )}

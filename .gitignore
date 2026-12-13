@@ -7,3 +7,10 @@ client/dist/
 uploads/*
 !uploads/
 !uploads/social-preview.svg
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log

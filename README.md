@@ -1,238 +1,95 @@
-# 🎮 M S Gaming — PUBG Community Hub
+# MS Gaming
 
-A full-stack gaming site and community platform built by **【M。S】**, focused on PUBG Mobile coverage, gaming hardware reviews, upcoming events, and community discussion.
+MS Gaming is a PUBG Mobile community and editorial site by **【M。S】**. It includes 53 articles and guides, a calendar, gaming hardware comparisons, bookmarks, a discussion forum and staff tools. The game interface uses a dark default, an optional light theme, responsive illustrations, keyboard controls and reduced motion.
 
-Live focus: **PUBG Mobile** — season updates, weapon meta, strategies, and esports.
+**Upgrading an existing installation?** Keep your own environment settings, MongoDB data and uploads. Install the dependencies from the new lockfiles, check the keys and origins below, rebuild the client and restart the API together. The admin fixes work independently of the article sync.
 
----
+Read [the security review](SECURITY-REVIEW.md) before deployment. It includes a historical credential finding that needs attention from the Clerk account owner.
 
-## ✨ Features
+## Requirements
 
-| Area | Details |
-|---|---|
-| 🔥 PUBG Articles | Season updates, weapon meta, strategy guides, Royale Pass, events — all filterable |
-| 📱 Gaming Phones | Reviews and rankings with Android / iPhone / Flagship / Budget / Buying Guide filters |
-| 💻 Laptops & Consoles | Gaming laptops, PS5, Xbox, Nintendo, PC Builds |
-| 🏆 Events | Tournaments, season drops, gaming expos |
-| 💬 Community | Forum with categories, likes, nested replies, pin/unpin, image collages (up to 4), 1 video |
-| 🔐 Auth | Clerk — Google, GitHub, email sign-in |
-| 🛡️ Roles | Super Admin → Admin → Moderator → Member with role-change notifications |
-| ⚙️ Admin Panel | Hidden at a custom path, user management, role assignment with reason notes |
-| 🌗 Theme | Light (default) / Dark mode, persisted in localStorage |
-| 📣 Popups | Social follow popup on first visit; role change notification when promoted/demoted |
+- Node.js 20.19 or newer. The release was tested with Node.js 24.
+- MongoDB. The local verification used MongoDB 7 and a separate test database.
+- A [Clerk instance](https://dashboard.clerk.com/) for sign-in. Keep development and production instances separate.
 
----
+## Local setup
 
-## 🚀 Tech Stack
+1. From the project root, install both dependency sets.
 
-- **Frontend:** React 19 · React Router 7 · Tailwind CSS 3 · Vite 6 · react-helmet-async (per-page SEO)
-- **Backend:** Node.js 18+ · Express 5 · MongoDB (native driver) · Multer 2 · helmet · express-rate-limit
-- **Auth:** Clerk (`@clerk/clerk-react` + `@clerk/backend`)
-- **Fonts:** Orbitron · Barlow Condensed · Rajdhani · JetBrains Mono
-
----
-
-## 📁 Project Structure
-
-```
-ms-gaming/
-├── server.js                  ← Express API — all /api/* routes, plus /sitemap.xml + /robots.txt
-├── .env                       ← Backend secrets (never commit)
-├── uploads/                   ← User-uploaded media (auto-created)
-├── scripts/
-│   └── sync-content.js        ← Pushes client/src/data/*.js into MongoDB — run after editing them
-└── client/
-    ├── .env                   ← Frontend secrets (never commit)
-    ├── vite.config.js         ← Dev server + /api, /uploads, /sitemap.xml, /robots.txt proxies
-    ├── tailwind.config.js
-    ├── public/
-    │   └── ms.ico
-    └── src/
-        ├── App.jsx            ← Router (admin path from env), lazy-loaded routes
-        ├── context/
-        │   └── ThemeContext.jsx        ← Light/dark mode (default: light)
-        ├── lib/
-        │   └── content.js              ← Fetches articles/phones/laptops/events from /api/content
-        ├── components/
-        │   ├── Navbar.jsx              ← Hover dropdowns, mobile 40% drawer
-        │   ├── Footer.jsx              ← Collapsible on mobile
-        │   ├── Layout.jsx              ← Site-wide default <Helmet> tags + shell
-        │   ├── HeroSection.jsx         ← Points to most-recent article dynamically
-        │   ├── ArticleCard.jsx         ← Shimmer, zoom, featured badge, real images
-        │   ├── PostCard.jsx            ← Community feed card with glow
-        │   ├── PlayerCard.jsx          ← Rotating border card for 【M。S】
-        │   ├── SocialPopup.jsx         ← Follow popup (no card on mobile)
-        │   ├── RoleChangePopup.jsx     ← Promotion/demotion notification
-        │   └── Loader.jsx              ← SVG loader
-        ├── pages/
-        │   ├── Home.jsx               ← 8 articles/section (4 top + 4 bottom), mobile see-more
-        │   ├── PubgArticles.jsx       ← All PUBG articles + category filters
-        │   ├── GamingPhones.jsx       ← All phone articles + type filters
-        │   ├── GamingLaptops.jsx      ← Laptops, Consoles, PC Builds sections
-        │   ├── UpcomingGames.jsx      ← Events and tournaments
-        │   ├── Article.jsx            ← Article reader with hero image + comments + per-page SEO
-        │   ├── Community.jsx          ← Forum — create posts with media upload rules
-        │   ├── CommunityPost.jsx      ← Post reader, image collage, paginated threaded comments
-        │   ├── AdminDashboard.jsx     ← Role management + content moderation
-        │   └── NotFound.jsx
-        ├── data/
-        │   ├── articles.js            ← PUBG articles (add new ones here, then `npm run sync-content`)
-        │   ├── phones.js              ← Phone articles
-        │   ├── laptops.js             ← Laptop/console articles
-        │   └── events.js              ← Gaming events
-        └── hooks/
-            └── useRole.js             ← Role detection helper
-```
-
----
-
-## ⚡ Quick Setup
-
-### Prerequisites
-- Node.js 18+
-- MongoDB running locally (`mongod`) **or** a MongoDB Atlas URI
-- A [Clerk](https://dashboard.clerk.com/) account (free)
-
-### 1 — Install dependencies
-
-```bash
-# Backend
-npm install
-
-# Frontend
-cd client && npm install && cd ..
-```
-
-### 2 — Environment files
-
-**Root `.env`** (backend):
-```env
-MONGODB_URI=mongodb://localhost:27017
-PORT=8000
-NODE_ENV=development
-CLERK_SECRET_KEY=sk_test_...
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
-CORS_ORIGIN=http://localhost:3000
-SITE_URL=http://localhost:3000
-```
-
-**`client/.env`** (frontend):
-```env
-VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
-VITE_ADMIN_PATH=your-own-random-path
-```
-
-> ⚠️ Both `.env` files are in `.gitignore` — they won't come through a `git clone`. Copy them manually.
-
-### 3 — Run
-
-```bash
-npm run dev
-# Frontend → http://localhost:3000
-# Backend  → http://localhost:8000
-```
-
----
-
-## 🛡️ Setting Up Your Super Admin Account
-
-1. Sign in on the site (creates your Clerk account)
-2. Open [dashboard.clerk.com](https://dashboard.clerk.com) → Users → your account → **Public Metadata**
-3. Set:
-   ```json
-   { "role": "superadmin" }
+   ```sh
+   npm ci
+   npm ci --prefix client
    ```
-4. Save — you now have access to the Admin Panel at `/<VITE_ADMIN_PATH>`
 
-> Your Super Admin role cannot be changed by any other user.
+2. For a fresh installation, copy `.env.example` to `.env` and `client/.env.example` to `client/.env`. Keep an existing installation's real settings. A deployment platform can supply the settings through environment variables instead.
 
----
+   | Setting | Location | Value |
+   | --- | --- | --- |
+   | `MONGODB_URI` | Server only | MongoDB connection string. This project selects the `ms_gaming` database. |
+   | `CLERK_SECRET_KEY` | Server only | Active secret from the correct Clerk instance. |
+   | `CLERK_PUBLISHABLE_KEY` | Server | Publishable key for that same instance. The existing server variable `VITE_CLERK_PUBLISHABLE_KEY` is also supported as a fallback. |
+   | `VITE_CLERK_PUBLISHABLE_KEY` | Client build | The same publishable key that the server uses. Never put a secret here. |
+   | `SITE_URL` | Server | Full site origin such as `http://localhost:3000` for development. This also supplies sitemap URLs. |
+   | `CORS_ORIGIN` | Server | Comma-separated browser origins, each with the correct scheme and port. Replace local values in production. |
+   | `VITE_ADMIN_PATH` | Client build | Optional route segment for the staff panel. The route is public. The server checks permissions. |
+   | `PORT` | Server | Defaults to `8000`. The development proxy in `client/vite.config.js` uses port 8000. |
 
-## 👥 Role System
+3. Start MongoDB. For a **new or empty** catalog, run `npm run sync-content` once. Review the sync warning below before running it against any existing database.
+4. Run `npm run dev`. Open [the local site](http://localhost:3000). Vite proxies API and upload requests to Express.
 
-| Role | Post | Delete Any | Manage Users | Assign Roles |
-|---|---|---|---|---|
-| 👤 Member | ✅ | Own only | ❌ | ❌ |
-| 🔰 Moderator | ✅ | All | ❌ | ❌ |
-| 🛡️ Admin | ✅ | All | ✅ | Moderator only |
-| ⚔️ Super Admin | ✅ | All | ✅ (full) | All roles |
+## Staff access and troubleshooting
 
-When an admin changes a user's role, they can add an optional reason note. The user sees a role-change popup on their next visit showing their old role → new role and the admin's note.
+Sign in once to create the owner account. In Clerk, open the correct instance, then Users, then the trusted owner's **Public metadata**. Merge `{"role":"superadmin"}` into the existing object. Keep any other properties. Save and use **Refresh account**. The Admin navigation link appears after the server confirms the role.
 
----
+| Account | Community | User directory | Available role changes |
+| --- | --- | --- | --- |
+| Member | Create posts and comments, manage own content | No | None |
+| Moderator | Moderate discussions, article comments and pins | No | None |
+| Admin | Moderator permissions | Search and page through users | Member to Moderator and back |
+| Super Admin | Admin permissions | Search and page through users | Can also grant or remove Admin and grant Super Admin |
 
-## 🔒 Security Notes
+The panel protects all existing Super Admin accounts and blocks changes to your own role. A trusted owner can change protected accounts through Clerk. Keep role notes suitable for the recipient to read.
 
-- **Admin path** (`VITE_ADMIN_PATH`) keeps the panel out of the nav, but it is **not** real access control — it's a client env var, so it's compiled as a plain string into the shipped JS bundle and is discoverable by anyone who looks. The actual boundary is the `requireAdmin`/`requireMod` role checks in `server.js`, enforced server-side on every admin/mod route regardless of which URL you hit. The old `/admin` route is removed entirely.
-- **Uploads:** the saved file extension is derived from the verified MIME type, not the client-supplied filename — this stops someone disguising a non-image/video file as one by mismatching Content-Type and filename. `POST /api/posts` also re-validates the media array server-side (image/video mix, count, and that each URL points at a file that was actually uploaded), not just in the UI.
-- **Uploaded media** is deleted from disk when a post is deleted or the user cancels posting.
-- **Rate limiting** (`express-rate-limit`) applies to every write endpoint, with a stricter limit on `/api/upload`.
-- **CORS** is restricted to the origin(s) in `CORS_ORIGIN` rather than open to any site.
-- **`helmet`** is applied for standard security headers.
-- **Multer** is pinned to `^2.2.0` (patches several DoS CVEs present in earlier releases, including CVE-2025-7338).
-- **Upload rules:** max 4 images (≤3MB each) OR exactly 1 video (≤40MB, ≤45s) per post. Super Admin has no limits.
-- Run `npm audit` in both root and `client/` periodically, and keep an eye on `@clerk/backend`/`@clerk/clerk-react` specifically — Clerk ships auth-relevant advisories fairly often.
+Open **Admin → Users**, find a player, and select the role badge to open the editor. The server checks the current role and the action before saving. A lock identifies protected accounts. The affected user can refresh from the navigation bar to see the new role.
 
----
+| Response | What to check |
+| --- | --- |
+| 401 | The app retries an expired session once. If needed, sign in again and check that the exact browser origin and Clerk instance match. |
+| 403 | Check the actor's saved public role and the target's protected status. A member or moderator cannot manage users. |
+| 409 | Refresh the directory before making a new decision. Another edit was in progress or the role changed. |
+| 429 | Wait briefly and retry. |
+| 502 or timeout after saving | Refresh the list to confirm whether the write succeeded before trying again. |
+| 503 | Check the active server secret, matching publishable key, provider availability and outbound connectivity. |
 
-## 🖊️ Adding New Articles
+A client setting change requires a Vite restart in development or a new client build in production. Restart the API after changing server settings. If using a reverse proxy, forward the Authorization header and keep account responses out of shared caches.
 
-Articles are still plain JS files in `client/src/data/` — that part hasn't changed, and it's still where you add content. What changed: the app no longer bundles these files directly into the browser's JS (that stopped scaling once there were dozens of articles). Instead they're synced into MongoDB and served through a small paginated API (`GET /api/content`), which is what `Home`, `PubgArticles`, `GamingPhones`, `GamingLaptops`, `UpcomingGames`, and `Article` actually fetch from.
+## Content and media
 
-To add a PUBG article:
+The editorial source files live in `client/src/data`. Each entry needs a unique slug across `articles.js`, `phones.js`, `laptops.js` and `events.js`. Maintain ISO publication dates. Set `featured` for the highlighted latest-story badge. Optional local covers are mapped in `client/src/lib/artwork.js`. Topic filters include relevant calendar entries and preserve canonical event links.
 
-1. Open `client/src/data/articles.js`
-2. Add a new object to the `articles` array:
+**Sync warning**  The command `npm run sync-content` upserts all source entries by slug and deletes catalog records missing from those four files. Back up the catalog and reconcile any database-only stories before syncing an existing installation. No content sync is required just to change the interface or admin logic.
 
-```js
-{
-  slug: 'my-new-article',           // URL slug — must be unique across ALL of
-                                     // articles.js/phones.js/laptops.js/events.js
-  title: 'Article Title',
-  category: 'pubg',                 // pubg | phone | laptop | event
-  thumbUrl: 'https://...',          // hero image URL (shown on card + article page)
-  thumbColor: '#0d1a0d',            // fallback background if no thumbUrl
-  thumbIcon: '🎮',                  // fallback icon if no thumbUrl
-  tags: ['PUBG Mobile', 'Update'],  // used for category filtering
-  author: '【M。S】',
-  publishedAt: '2026-07-15',        // ISO date — newest = shown first + "Latest" button
-  readTime: 5,
-  featured: true,                   // true = shown in "TOP" slots on home + category pages
-  excerpt: 'Short description shown on cards, and used as the page meta description.',
-  content: [
-    { type: 'paragraph', text: '...' },
-    { type: 'heading', level: 2, text: '...' },
-    { type: 'list', items: ['item 1', 'item 2'] },
-    { type: 'tip', text: '...' },
-    { type: 'warning', text: '...' },
-  ],
-}
+Store the `uploads` directory on persistent storage. A post may attach up to four images of 3 MB each or one video up to 40 MB and 45 seconds. Super Admin uploads have a 200 MB ceiling per file and no duration limit. New media ownership records go in `media_uploads`. Existing published files keep their original paths.
+
+## Tests and production
+
+```sh
+npm test
+npm run build
+npm start
 ```
 
-3. **Run the sync** so MongoDB (and therefore the live site) actually picks it up:
+The build installs the client from its lockfile. The start command serves the compiled client and API from Express on Windows or Linux. Use real HTTPS origins and build-time public settings in production. Keep MongoDB credentials and Clerk secrets in the server environment only.
 
-```bash
-npm run sync-content
-```
+For the optional CSS checks, install Python Playwright and its Chromium browser, build the client, and run `python tests/css-smoke.py`. Set `CHROMIUM_PATH` if using a separate browser executable.
 
-This upserts everything in the four data files into the `content` collection by `slug`, and removes any document whose slug is no longer in the source files — so deleting an article from the JS file and re-running the sync removes it from the site too. Safe to re-run any time; do it after every edit to a data file, and as a step before/at each deploy.
+## Code map
 
-The "Latest PUBG" button on the hero automatically points to whichever article has the most recent `publishedAt` date — no manual update needed.
+- `server.js` connects MongoDB and creates indexes. `app.js` contains HTTP routes and middleware.
+- `accounts.js` verifies Clerk sessions, reads authoritative roles and manages the directory.
+- `community.js` validates post and comment fields. `media.js` handles file validation, ownership and deletion.
+- `client/src/context/RoleProvider.jsx` supplies the account shared by the navigation bar, guards and staff panel.
+- `client/src/game.css` and `client/public/art` contain the interface styling and local WebP illustrations.
+- `tests` covers the account and content contracts. [Earlier interface notes](UX-UI-CHANGELOG.md) describe the previous release.
 
----
-
-## 🏗️ Production Build & Deploy
-
-```bash
-npm run sync-content   # push client/src/data/*.js into MongoDB
-npm run build          # builds client/dist/
-npm start               # serves React + API from one Express process
-```
-
-Set `CORS_ORIGIN` and `SITE_URL` to your real deployed domain before going live — see [Environment files](#-quick-setup) above. `SITE_URL` is used to build absolute links in `/sitemap.xml` and `/robots.txt`, both served live by the Express app.
-
-Works well on Railway, Render (Web Service), or any VPS with nginx + PM2.
-
----
-
-*Built by 【M。S】 — PUBG Community Hub · Not affiliated with Krafton.*
+MS Gaming is an independent community site and is unaffiliated with Krafton.

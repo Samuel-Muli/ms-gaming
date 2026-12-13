@@ -45,7 +45,7 @@ export default function NotFound() {
           You Dropped Outside the Map
         </h1>
 
-        <p className="text-g-muted mb-8" style={{ fontFamily: 'Rajdhani', fontSize: '16px', lineHeight: 1.6 }}>
+        <p className="text-g-muted mb-8" style={{ fontFamily: 'system-ui, sans-serif', fontSize: '16px', lineHeight: 1.6 }}>
           This area doesn't exist — or it's been looted and abandoned.
           Head back to the landing zone.
         </p>

@@ -74,7 +74,7 @@ export default function HeroSection({ latestSlug = FALLBACK_SLUG }) {
 
         {/* Subheadline */}
         <p className="max-w-xl mx-auto leading-relaxed mb-10 animate-slide-up"
-          style={{ fontFamily: 'Rajdhani', fontSize: '18px', color: 'var(--muted)', animationDelay: '0.15s' }}>
+          style={{ fontFamily: 'system-ui, sans-serif', fontSize: '18px', color: 'var(--muted)', animationDelay: '0.15s' }}>
           Your drop zone for{' '}
           <span style={{ color: 'var(--orange)', fontWeight: 600 }}>PUBG news</span>,{' '}
           <span style={{ color: 'var(--gold)', fontWeight: 600 }}>gaming hardware</span> reviews,
@@ -97,7 +97,7 @@ export default function HeroSection({ latestSlug = FALLBACK_SLUG }) {
           {STATS.map(({ icon: Icon, label, value, color }) => (
             <div key={label} className="flex items-center gap-3">
               <div className="w-10 h-10 flex items-center justify-center"
-                style={{ background: `${color}18`, border: `1px solid ${color}30` }}>
+                style={{ background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 19%, transparent)` }}>
                 <Icon size={18} style={{ color }} />
               </div>
               <div className="text-left">

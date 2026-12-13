@@ -2,15 +2,39 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useTheme } from '../context/ThemeContext'
-import Topbar from './Topbar'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash, search } = useLocation()
   const { theme } = useTheme()
 
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [pathname])
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return
+    }
+    let id
+    try {
+      id = decodeURIComponent(hash.slice(1))
+    } catch {
+      return
+    }
+    const scroll = () => {
+      const target = document.getElementById(id)
+      if (target) {
+        target.scrollIntoView()
+        return true
+      }
+      return false
+    }
+    if (scroll()) return
+    const observer = new MutationObserver(() => {
+      if (scroll()) observer.disconnect()
+    })
+    observer.observe(document.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [pathname, hash, search])
 
   // Apply theme vars to the root html element
   useEffect(() => {
@@ -18,10 +42,7 @@ export default function Layout() {
   }, [theme])
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: 'var(--bg)', color: 'var(--text)' }}
-    >
+    <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       {/* Site-wide defaults — mirrors index.html so client-side route
           changes (which don't reload index.html) still get sensible
           tags on pages that don't set their own <Helmet>. Any page that
@@ -38,10 +59,23 @@ export default function Layout() {
         <meta name="twitter:description" content="M S Gaming — PUBG Community & Gaming Hub by 【M。S】" />
       </Helmet>
 
-      <Topbar />
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(e) => {
+          e.preventDefault()
+          const main = document.getElementById('main-content')
+          main?.focus()
+          main?.scrollIntoView()
+        }}
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-1">
-        <Outlet />
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        <div key={pathname} className="game-page">
+          <Outlet />
+        </div>
       </main>
       <Footer />
     </div>
