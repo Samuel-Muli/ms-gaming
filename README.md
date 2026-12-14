@@ -32,10 +32,28 @@ Read [the security review](SECURITY-REVIEW.md) before deployment. It includes a 
    | `SITE_URL` | Server | Full site origin such as `http://localhost:3000` for development. This also supplies sitemap URLs. |
    | `CORS_ORIGIN` | Server | Comma-separated browser origins, each with the correct scheme and port. Replace local values in production. |
    | `VITE_ADMIN_PATH` | Client build | Optional route segment for the staff panel. The route is public. The server checks permissions. |
-   | `PORT` | Server | Defaults to `8000`. The development proxy in `client/vite.config.js` uses port 8000. |
+   | `PORT` | Server | Defaults to `8000`. The development proxy follows this setting. Reserve 3000 for Vite. |
 
 3. Start MongoDB. For a **new or empty** catalog, run `npm run sync-content` once. Review the sync warning below before running it against any existing database.
 4. Run `npm run dev`. Open [the local site](http://localhost:3000). Vite proxies API and upload requests to Express.
+
+## Clean development startup
+
+Run `npm run dev --silent` for a single ready line on a healthy start. Use `npm run dev` to keep the normal npm script heading. Errors and warnings stay visible in either mode.
+
+MongoDB connects and prepares its indexes first. Express then starts listening on the API port. Only then does Vite accept requests on port 3000. A wait message appears if database setup takes more than three seconds. After a startup error, fix the reported issue and rerun the command. React edits still use hot reload. Editing a watched backend file restarts both listeners together.
+
+The client still accepts LAN connections by default. Only the local URL appears in the startup summary. To limit Vite to your own computer, set `DEV_HOST=127.0.0.1` in the root environment. For LAN sign-in, include your real browser origin in `CORS_ORIGIN`.
+
+### Checking a Clerk warning
+
+Run `npm run check:clerk` from the project root. It checks the two publishable keys and the test or live environment. When those checks pass, it makes a read-only request to the official Clerk user-count endpoint with the configured server secret. It never prints keys, user records or the count.
+
+- DNS, TLS or connection errors indicate where the request failed. Check the named network component first.
+- HTTP 401 or 403 means the service responded. Check the currently active server key and API permissions in the correct Clerk instance.
+- On a successful check, the backend can read the count. A specific user's session, role and ability to update another account still require their own verification.
+
+Identical Clerk warnings print at most once per minute. Every affected caller still receives an error response. The app does not reuse a failed profile or grant access when the provider cannot verify a role.
 
 ## Staff access and troubleshooting
 

@@ -191,3 +191,20 @@ test('uploaded images must decode and match their declared format', async (t) =>
     assert.match((await response.json()).error, /image/)
   }
 })
+
+test('statusless Clerk failures return 503 for every caller and a later refresh can recover', async (t) => {
+  const { request, provider } = await setup(t)
+  const log = t.mock.method(console, 'error', () => {})
+  const normal = provider.users.getUser
+  provider.users.getUser = async () => {
+    throw Object.assign(new TypeError('private detail'), { errors: [{ code: 'unexpected_error' }] })
+  }
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await request('account', 'admin')
+    assert.equal(response.status, 503)
+    assert.doesNotMatch(await response.text(), /private detail|undefined/)
+  }
+  assert.equal(log.mock.callCount(), 1)
+  provider.users.getUser = normal
+  assert.equal((await request('account', 'admin')).status, 200)
+})

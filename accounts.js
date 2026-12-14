@@ -1,4 +1,7 @@
 import { createClerkClient } from '@clerk/backend'
+import { createClerkReporter } from './clerk-diagnostics.js'
+
+const reportClerkError = createClerkReporter()
 
 export const roles = ['user', 'moderator', 'admin', 'superadmin']
 export const isAdminPlus = (role) => role === 'admin' || role === 'superadmin'
@@ -17,7 +20,7 @@ export function accountError(res, err) {
     return res.status(404).json({ error: 'Account unavailable. Refresh the user list.' })
   }
   // Never echo provider messages, bearer tokens or user records into logs.
-  console.error('Account service failure', err.status, err.errors?.[0]?.code || err.name)
+  reportClerkError(err)
   const config = err.status === 401 || err.status === 403
   return res.status(503).json({
     error: config
