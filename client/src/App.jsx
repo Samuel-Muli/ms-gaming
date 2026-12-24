@@ -4,6 +4,7 @@ import { ThemeProvider } from './context/ThemeContext'
 import RoleProvider from './context/RoleProvider'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import SocialPopup from './components/SocialPopup'
 import RoleChangePopup from './components/RoleChangePopup'
 import { PageLoader } from './components/Loader'
 
@@ -32,6 +33,7 @@ export default function App() {
     <ThemeProvider>
       <RoleProvider>
         <BrowserRouter>
+          <SocialPopup />
           <RoleChangePopup />
           <Suspense fallback={<PageLoader label="Loading…" />}>
             <Routes>
