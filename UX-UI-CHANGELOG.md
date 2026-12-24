@@ -3,7 +3,7 @@
 ## Phase 1: critical fixes
 - Theme-specific accent and muted colors; primary buttons retain the original orange brand fill. Contrast changes cover common shared components, not a certified whole-site WCAG audit.
 - Invalid CSS variable-plus-hex alpha expressions replaced with `color-mix()`.
-- Automatic social popup unmounted; social links remain available in the footer.
+- Original automatic social welcome popup restored on request; displays after 2.5 seconds and remains dismissed for the browser session. Social links also remain in the footer.
 - Editorial loading, error, empty and retry states; community feed/post errors now visible.
 - Event and hardware navigation uses query filters, with legacy hash compatibility; hash-aware scrolling and skip link.
 - Click/keyboard desktop disclosures, native modal mobile drawer (focus containment, Escape), focus indicators and reduced-motion CSS. Existing community and Clerk dialogs still need manual testing.
